@@ -1,0 +1,18 @@
+# Dependências
+node_modules/
+
+# Builds
+dist/
+.expo/
+web-build/
+
+# Obs.: o .env de cada projeto é tratado no .gitignore dele
+# (mobile ignora; backend versiona, pois não tem segredos).
+
+# Banco local (SQLite)
+*.db
+*.sqlite
+
+# Sistema
+.DS_Store
+*.log

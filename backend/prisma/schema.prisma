@@ -1,0 +1,29 @@
+// Prisma schema da Pokédex
+// Banco: SQLite | Client: prisma-client-js
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// Representa um Pokémon capturado e persistido pelo usuário.
+/// Apenas os dados necessários ao CRUD são armazenados;
+/// o restante é sempre buscado em tempo real na PokeAPI.
+model CapturedPokemon {
+  id        String   @id @default(uuid())
+  pokemonId Int // número (id) do Pokémon na PokeAPI
+  name      String // nome base do Pokémon
+  image     String // url da imagem (artwork oficial)
+  type      String // tipo principal (ex.: "fire")
+  nickname  String // apelido dado pelo usuário
+  level     Int      @default(1)
+  notes     String? // observações livres
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("captured_pokemon")
+}

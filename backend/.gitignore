@@ -1,0 +1,11 @@
+node_modules
+dist
+*.log
+
+# Prisma / SQLite
+prisma/dev.db
+prisma/dev.db-journal
+*.sqlite
+
+# Obs.: o .env é versionado de propósito (sem segredos, só facilita rodar).
+
